@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VEKO Academy: Learn to code from zero</title>
+  <meta name="description" content="Interactive coding lessons for complete beginners. Choose a language and start.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --tx: #0f172a;
+      --mut: #475569;
+      --bd: #e2e8f0;
+      --acc: #4f46e5;
+      --acc-hover: #4338ca;
+      --accx: #ffffff;
+      --hero: #1e1b4b;
+      --herotx: #f8fafc;
+      --herosub: #c7d2fe;
+      --code: #0f172a;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --amber-tx: #92400e;
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --bg: #09090b;
+        --card: #18181b;
+        --tx: #f4f4f5;
+        --mut: #a1a1aa;
+        --bd: #27272a;
+        --acc: #818cf8;
+        --acc-hover: #a5b4fc;
+        --accx: #09090b;
+        --hero: #11102a;
+        --code: #09090b;
+        --amber: #fbbf24;
+        --amber-bg: #3b2606;
+        --amber-tx: #fde68a;
+      }
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 104px
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px
+    }
+
+    .band {
+      background: var(--hero);
+      color: var(--herotx);
+      border-bottom: 3px solid var(--acc)
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: inherit;
+      text-decoration: none
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--amber);
+      color: #1e1b4b;
+      display: grid;
+      place-items: center;
+      font-weight: 900
+    }
+
+    nav a {
+      color: var(--herosub);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 15px;
+      font-weight: 600
+    }
+
+    nav a:hover {
+      color: #fff
+    }
+
+    .hero {
+      display: grid;
+      gap: 30px;
+      padding: 30px 0 52px;
+      align-items: center
+    }
+
+    @media(min-width:780px) {
+      .hero {
+        grid-template-columns: 1.1fr .9fr
+      }
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.12;
+      margin: 0 0 14px
+    }
+
+    h2 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 0 0 6px
+    }
+
+    .lead {
+      color: var(--herosub);
+      font-size: 19px;
+      max-width: 46ch;
+      margin: 0 0 24px
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 26px;
+      border-radius: 12px;
+      background: var(--amber);
+      color: #1e1b4b;
+      font-weight: 800;
+      text-decoration: none;
+      border: 0;
+      font-size: 17px;
+      transition: transform .12s ease, opacity .12s ease
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: .95
+    }
+
+    .btn.off {
+      background: #312e81;
+      color: #a5b4fc;
+      pointer-events: none
+    }
+
+    .demo {
+      background: var(--code);
+      color: #f8fafc;
+      border: 1px solid #312e81;
+      border-radius: 16px;
+      padding: 20px;
+      font: 15px/1.7 ui-monospace, Consolas, monospace;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .25)
+    }
+
+    .chip {
+      display: inline-block;
+      background: #312e81;
+      color: #e0e7ff;
+      font: 700 13px system-ui, sans-serif;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px
+    }
+
+    .demo pre {
+      margin: 0;
+      white-space: pre-wrap
+    }
+
+    .demo .out {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #4f46e5;
+      color: var(--amber)
+    }
+
+    section {
+      padding: 40px 0 8px
+    }
+
+    .sub {
+      color: var(--mut);
+      margin: 0 0 22px;
+      max-width: 58ch
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px
+    }
+
+    @media(min-width:640px) {
+      .grid.four {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 18px
+    }
+
+    .card h3 {
+      margin: 10px 0 4px;
+      font-size: 18px
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--mut);
+      font-size: 15px
+    }
+
+    .num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--acc);
+      color: var(--accx);
+      font-weight: 800
+    }
+
+    /* Square-box Roadmap Grid */
+    .road {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: l;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 16px;
+    }
+
+    .road li {
+      counter-increment: l;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .road li::before {
+      content: counter(l);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bd);
+      color: var(--mut);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .road li.open {
+      border-color: var(--acc);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, .12);
+    }
+
+    .road li.open::before {
+      background: var(--acc);
+      color: var(--accx);
+    }
+
+    .road li.open:hover {
+      transform: translateY(-3px);
+      border-color: var(--amber);
+    }
+
+    .road span {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.35;
+      margin: 12px 0 auto;
+    }
+
+    .road a {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--acc);
+      color: var(--accx);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .road a:hover {
+      background: var(--acc-hover);
+    }
+
+    .road em {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      font-style: normal;
+      color: var(--mut);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 38px 0 12px;
+      color: var(--mut);
+      font-size: 15px
+    }
+
+    .langbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--bd);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      z-index: 5;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, .08)
+    }
+
+    .langbar .in {
+      max-width: 960px;
+      margin: 0 auto
+    }
+
+    .langbar small {
+      display: block;
+      color: var(--mut);
+      font-size: 12px;
+      margin: 0 4px 4px
+    }
+
+    #langs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto
+    }
+
+    .lang {
+      flex: 1 0 auto;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--bd);
+      background: var(--bg);
+      color: var(--tx);
+      font: 600 16px system-ui, sans-serif;
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .lang i {
+      font-style: normal;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--mut);
+      margin-left: 4px
+    }
+
+    .lang[aria-pressed="true"] {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: var(--accx)
+    }
+
+    .lang[aria-pressed="true"] i {
+      color: inherit;
+      opacity: .85
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="band">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#top"><span class="logo">V</span>VEKO Academy</a>
+        <nav><a href="#how">How it works</a><a href="#course">Course map</a></nav>
+      </header>
+      <div class="hero" id="top">
+        <div>
+          <h1>Learn to code from zero.</h1>
+          <a class="btn" id="cta" href="lessons/c_lesson1.html">Start Lesson 1</a>
+        </div>
+        <div class="demo" aria-label="Example program and its output">
+          <span class="chip" id="chip">C Programming</span>
+          <pre id="demoCode"></pre>
+          <div class="out" id="demoOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="how">
+      <h2>How every lesson works</h2>
+      <p class="sub">Every lesson follows the same four steps, so you always know what comes next.</p>
+      <div class="grid four">
+        <div class="card"><span class="num">1</span>
+          <h3>Learn</h3>
+          <p>Small screens explain one idea at a time, with real-life examples.</p>
+        </div>
+        <div class="card"><span class="num">2</span>
+          <h3>Check</h3>
+          <p>Quick questions and games make sure you understood.</p>
+        </div>
+        <div class="card"><span class="num">3</span>
+          <h3>Test</h3>
+          <p>Score 100% on the test to unlock the lab.</p>
+        </div>
+        <div class="card"><span class="num">4</span>
+          <h3>Lab</h3>
+          <p>Write and run code yourself, with hints when you are stuck.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="course">
+      <h2 id="courseTitle"></h2>
+      <p class="sub" id="courseSub"></p>
+      <ol class="road" id="road"></ol>
+    </section>
+
+    <footer>© VEKO Academy. Learn by doing.</footer>
+  </div>
+
+  <nav class="langbar" aria-label="Choose a language">
+    <div class="in">
+      <small>Choose a language</small>
+      <div id="langs"></div>
+    </div>
+  </nav>
+
+  <script>
+    // 1. DATA: add a new language by adding one entry here (and its key to "order")
+    const L = {
+      c: {
+        short: 'C', name: 'C Programming', live: true, first: 'c_lesson1.html', files: ['c_lesson1.html', 'c_lesson2.html', 'c_lesson3.html', 'c_lesson4.html', 'c_lesson5.html', 'c_lesson6.html', 'c_lesson2.html', 'c_lesson3.html', 'c_lesson4.html', 'c_lesson5.html', 'c_lesson6.html', 'c_lesson7.html', 'c_lesson8.html', 'c_lesson9.html', 'c_lesson10.html', 'c_lesson11.html', 'c_lesson12.html'],
+        code: 'printf("Hello, VEKO!\\n");', out: 'Hello, VEKO!',
+        lessons: ['What is a program?', 'Variables: boxes that remember', 'Data types: numbers, decimals, letters', 'Getting input from the user', 'Operators and math', 'Decisions with if and else', 'Repeating with while loops', 'Repeating with for loops', 'Functions', 'Arrays', 'Text and strings', 'Final project']
+      },
+      python: {
+        short: 'Python', name: 'Python', live: true, first: 'py_lesson1.html', files: ['py_lesson1.html', 'py_lesson2.html'],
+        code: 'print("Hello, VEKO!")', out: 'Hello, VEKO!',
+        lessons: ['What is Python?', 'Variables and types', 'Input and output', 'Decisions with if', 'Loops', 'Functions', 'Lists and dictionaries', 'Final project']
+      },
+      html: {
+        short: 'HTML and CSS', name: 'HTML and CSS', live: false,
+        code: '<h1>Hello, VEKO!</h1>', out: 'Hello, VEKO! (shown as a big heading)',
+        lessons: ['What is a web page?', 'Headings, text and links', 'Images and lists', 'Forms', 'Styling with CSS', 'Colors and layout', 'Build your own page']
+      },
+      cpp: {
+        short: 'C++', name: 'C++', live: false,
+        code: 'cout << "Hello, VEKO!" << endl;', out: 'Hello, VEKO!',
+        lessons: ['From C to C++', 'Variables, cin and cout', 'Decisions', 'Loops', 'Functions', 'Classes and objects']
+      }
+    };
+    const order = ['c', 'python', 'html', 'cpp'];
+
+    // 2. STATE: remember the last chosen language (storage can fail, so we guard it)
+    let cur = 'c';
+    try { const s = localStorage.getItem('veko-lang'); if (L[s]) cur = s; } catch (e) { }
+
+    // 3. HELPERS
+    const $ = id => document.getElementById(id);
+    function mk(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    // 4. DRAW THE LANGUAGE BAR
+    function drawBar() {
+      const bar = $('langs');
+      bar.innerHTML = '';
+      order.forEach(k => {
+        const b = mk('button', 'lang', L[k].short);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', k === cur);
+        if (!L[k].live) b.append(mk('i', '', 'soon'));
+        b.onclick = () => pick(k);
+        bar.append(b);
+      });
+    }
+
+    // 5. DRAW THE PAGE FOR THE CHOSEN LANGUAGE
+    function render() {
+      const l = L[cur], cta = $('cta');
+      $('chip').textContent = l.name;
+      $('demoCode').textContent = l.code;
+      $('demoOut').textContent = l.out;
+      if (l.live) { cta.textContent = 'Start Lesson 1'; cta.href = l.first; cta.classList.remove('off'); cta.removeAttribute('aria-disabled'); }
+      else { cta.textContent = 'Coming soon'; cta.removeAttribute('href'); cta.classList.add('off'); cta.setAttribute('aria-disabled', 'true'); }
+      $('courseTitle').textContent = l.name + ': course map';
+      $('courseSub').textContent = l.live ? 'Lessons open one by one as we publish them.' : 'This course is not open yet. Here is what it will cover.';
+      const road = $('road');
+      road.innerHTML = '';
+      l.lessons.forEach((title, n) => {
+        const file = l.live && l.files ? l.files[n] : null, first = !!file, li = mk('li', first ? 'open' : '');
+        li.append(mk('span', '', title));
+        if (first) { const a = mk('a', '', 'Start'); a.href = file; li.append(a); }
+        else li.append(mk('em', '', l.live ? 'Coming soon' : 'Planned'));
+        road.append(li);
+      });
+    }
+
+    // 6. WHEN THE LEARNER TAPS A LANGUAGE
+    function pick(k) {
+      cur = k;
+      try { localStorage.setItem('veko-lang', k); } catch (e) { }
+      drawBar();
+      render();
+      $('course').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    drawBar();
+    render();
+  </script>
+</body>
+
+</html>

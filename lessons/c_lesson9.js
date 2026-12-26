@@ -1,0 +1,27 @@
+// VEKO Academy, C Course, Lesson 9: Functions
+const S = [
+  {k:'Introduction', t:'info', e:'🧰', h:'Reusable mini-programs',
+   p:'A <b>function</b> is a named block of code you can call whenever you need that task done, instead of repeating the same code.'},
+  {k:'Concepts', t:'info', e:'📥📤', h:'Inputs (parameters) and output (return)',
+   p:'<code>int add(int a, int b) {</code><br><code>&nbsp;&nbsp;return a + b;</code><br><code>}</code><br><br><code>a</code> and <code>b</code> are parameters (inputs), and <code>return</code> sends the result back.'},
+  {k:'Concepts', t:'choice', q:'What does the <code>return</code> statement do in a function?',
+   o:['Sends a result back and exits the function','Starts a loop','Declares a header file'], a:0,
+   why:'Yes. return gives back the computed value and finishes the call.', no:'Think about what a function hands back to its caller.'},
+  {k:'Concepts', t:'choice', q:'Why split code into functions?',
+   o:['To reuse logic, stay organized, and make bugs easier to find','To ban variables','To avoid semicolons'], a:0,
+   why:'Yes. Functions keep programs modular and readable.', no:'Functions help organize and reuse code.'},
+  {k:'Concepts test', t:'info', e:'🎯', h:'Test time',
+   p:'Two questions. Score <b>100%</b> to unlock the lab.'},
+  {k:'Concepts test', t:'choice', test:1, q:'In <code>int square(int x)</code>, what is <code>int</code> before <code>square</code>?',
+   o:['The return type','The loop counter','A string format'], a:0,
+   why:'Correct. It specifies the type of value returned.', no:'The first type is what the function returns.'},
+  {k:'Concepts test', t:'choice', test:1, q:'How do you call a function named <code>greet</code> with no arguments?',
+   o:['greet();','call greet;','function greet;'], a:0,
+   why:'Correct. Function name followed by () and ;.', no:'Use parentheses () to call a function.'},
+  {t:'end'},
+  {k:'Practice lab', t:'lab', h:'Lab 1: Greeting output',
+   p:'Print <code>Hello from VEKO!</code>.',
+   start:'#include <stdio.h>\n\nint main() {\n  printf("Hello from VEKO!\\n");\n  return 0;\n}',
+   expect:o => o.trim() === 'Hello from VEKO!', hint:'Output Hello from VEKO!.'},
+  {t:'fin', h:'Lesson 9 complete!', p:'You know how functions package and return values.', nextUrl: 'c_lesson10.html'}
+];

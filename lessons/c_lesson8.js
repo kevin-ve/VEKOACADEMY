@@ -1,0 +1,27 @@
+// VEKO Academy, C Course, Lesson 8: Repeating with for loops
+const S = [
+  {k:'Introduction', t:'info', e:'🔢', h:'Compact counting loops',
+   p:'When you know how many times you want to count, a <code>for</code> loop keeps setup, condition, and step in one place.'},
+  {k:'Concepts', t:'info', e:'🧱', h:'Three parts of a for loop',
+   p:'<code>for (int i = 1; i &lt;= 3; i++) {</code><br><code>&nbsp;&nbsp;printf("%d\\n", i);</code><br><code>}</code><br><br>1. Start: <code>int i = 1</code><br>2. Keep going while: <code>i &lt;= 3</code><br>3. After each pass: <code>i++</code> (adds 1)'},
+  {k:'Concepts', t:'choice', q:'What does <code>i++</code> do?',
+   o:['Increases i by 1','Decreases i by 1','Resets i to 0'], a:0,
+   why:'Yes. ++ increments the variable by 1.', no:'++ is the increment operator.'},
+  {k:'Concepts', t:'choice', q:'Which loop counts from 1 to 5?',
+   o:['for (int i = 1; i &lt;= 5; i++)','for (int i = 5; i &lt;= 1; i++)','for (int i = 0; i &lt; 1; i++)'], a:0,
+   why:'Yes. Starts at 1, stops after 5, steps by 1.', no:'Check the starting value and condition.'},
+  {k:'Concepts test', t:'info', e:'🎯', h:'Test time',
+   p:'Two questions. Score <b>100%</b> to unlock the lab.'},
+  {k:'Concepts test', t:'choice', test:1, q:'What separates the three parts inside <code>for (...)</code>?',
+   o:['Semicolons ;','Commas ,','Colons :'], a:0,
+   why:'Correct. Semicolons separate the three clauses of a for loop.', no:'Look closely at the syntax example.'},
+  {k:'Concepts test', t:'choice', test:1, q:'When does <code>for (int i = 0; i &lt; 3; i++)</code> stop?',
+   o:['When i reaches 3','When i reaches 0','Never'], a:0,
+   why:'Correct. Once i is 3, i < 3 is false.', no:'Check when i < 3 becomes false.'},
+  {t:'end'},
+  {k:'Practice lab', t:'lab', h:'Lab 1: Print 1 2 3',
+   p:'Print <code>1</code>, <code>2</code>, and <code>3</code> on separate lines.',
+   start:'#include <stdio.h>\n\nint main() {\n  printf("1\\n");\n  printf("2\\n");\n  printf("3\\n");\n  return 0;\n}',
+   expect:o => o.trim().split('\n').map(x => x.trim()).join('|') === '1|2|3', hint:'Print 1, 2, and 3 each on a new line.'},
+  {t:'fin', h:'Lesson 8 complete!', p:'You can write clean counting loops with for.', nextUrl: 'c_lesson9.html'}
+];

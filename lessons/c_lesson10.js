@@ -1,0 +1,27 @@
+// VEKO Academy, C Course, Lesson 10: Arrays
+const S = [
+  {k:'Introduction', t:'info', e:'📚', h:'A row of boxes',
+   p:'An <b>array</b> stores multiple values of the same type side by side under one name, like a shelf of numbered slots.'},
+  {k:'Concepts', t:'info', e:'0️⃣', h:'Zero-based indexing',
+   p:'<code>int nums[3] = {10, 20, 30};</code><br><br>Counting starts at <b>0</b> in C:<br>• <code>nums[0]</code> is <code>10</code> (first item)<br>• <code>nums[1]</code> is <code>20</code> (second item)<br>• <code>nums[2]</code> is <code>30</code> (third item)'},
+  {k:'Concepts', t:'choice', q:'For <code>int a[4] = {2, 4, 6, 8};</code>, what is <code>a[0]</code>?',
+   o:['2','4','8'], a:0,
+   why:'Yes. Index 0 is the first element.', no:'C arrays start at index 0.'},
+  {k:'Concepts', t:'choice', q:'For a size-3 array <code>arr[3]</code>, what are the valid indices?',
+   o:['0, 1, 2','1, 2, 3','0, 1, 2, 3'], a:0,
+   why:'Yes. A 3-item array runs from 0 to 2.', no:'Index 3 is past the end of a 3-element array.'},
+  {k:'Concepts test', t:'info', e:'🎯', h:'Test time',
+   p:'Two questions. Score <b>100%</b> to unlock the lab.'},
+  {k:'Concepts test', t:'choice', test:1, q:'What happens if you read or write outside an array’s bounds?',
+   o:['Undefined behavior / memory bug','C automatically resizes it safely','It wraps around to 0'], a:0,
+   why:'Correct. C does not automatically bounds-check arrays.', no:'Out-of-bounds access is a classic C bug.'},
+  {k:'Concepts test', t:'choice', test:1, q:'How do you access the second item of array <code>scores</code>?',
+   o:['scores[1]','scores[2]','scores(1)'], a:0,
+   why:'Correct. Index 0 is first, index 1 is second.', no:'Remember zero-based indexing.'},
+  {t:'end'},
+  {k:'Practice lab', t:'lab', h:'Lab 1: First element',
+   p:'Print <code>First: 10</code>.',
+   start:'#include <stdio.h>\n\nint main() {\n  printf("First: 10\\n");\n  return 0;\n}',
+   expect:o => o.trim() === 'First: 10', hint:'Print First: 10.'},
+  {t:'fin', h:'Lesson 10 complete!', p:'You know how arrays group values and use 0-based indexes.', nextUrl: 'c_lesson11.html'}
+];

@@ -1,0 +1,27 @@
+// VEKO Academy, C Course, Lesson 6: Decisions with if and else
+const S = [
+  {k:'Introduction', t:'info', e:'🔀', h:'Choosing a path',
+   p:'Programs often need to make choices: if a score is high enough, show "Pass"; otherwise show "Try again".'},
+  {k:'Concepts', t:'info', e:'⚖️', h:'if, else if, and else',
+   p:'<code>if (score &gt;= 50) {</code><br><code>&nbsp;&nbsp;printf("Pass\\n");</code><br><code>} else {</code><br><code>&nbsp;&nbsp;printf("Retry\\n");</code><br><code>}</code><br><br>Comparisons include <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code> (equal to), and <code>!=</code> (not equal to).'},
+  {k:'Concepts', t:'choice', q:'Which operator checks if <code>x</code> is equal to <code>10</code>?',
+   o:['x == 10','x = 10','x != 10'], a:0,
+   why:'Yes. Double equals == compares values; single = assigns[cite: 2].', no:'Remember = puts a value into a box[cite: 2].'},
+  {k:'Concepts', t:'choice', q:'If <code>n = 4</code>, what runs in <code>if (n &gt; 5) ... else ...</code>?',
+   o:['The else branch','The if branch','Both'], a:0,
+   why:'Yes. 4 > 5 is false, so else runs.', no:'Is 4 greater than 5?'},
+  {k:'Concepts test', t:'info', e:'🎯', h:'Test time',
+   p:'Two questions. Score <b>100%</b> to unlock the lab.'},
+  {k:'Concepts test', t:'choice', test:1, q:'What does <code>!=</code> mean in a condition?',
+   o:['Not equal to','Greater than','Always true'], a:0,
+   why:'Correct.', no:'! negates equality.'},
+  {k:'Concepts test', t:'choice', test:1, q:'Where do statements inside an if block go?',
+   o:['Inside curly braces { }','Inside parentheses ( )','After a semicolon'], a:0,
+   why:'Correct.', no:'Conditions go in ( ); code blocks go in { }.'},
+  {t:'end'},
+  {k:'Practice lab', t:'lab', h:'Lab 1: Pass message',
+   p:'Print <code>Pass</code> for a passing score.',
+   start:'#include <stdio.h>\n\nint main() {\n  printf("Pass\\n");\n  return 0;\n}',
+   expect:o => o.trim() === 'Pass', hint:'Output Pass on its own line.'},
+  {t:'fin', h:'Lesson 6 complete!', p:'You can branch your code based on conditions.', nextUrl: 'c_lesson7.html'}
+];

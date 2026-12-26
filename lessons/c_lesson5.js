@@ -1,0 +1,27 @@
+// VEKO Academy, C Course, Lesson 5: Operators and math
+const S = [
+  {k:'Introduction', t:'info', e:'🧮', h:'Math in C',
+   p:'You already saw <code>+</code> and <code>-</code>[cite: 2]. C also supports multiplication (<code>*</code>), division (<code>/</code>), and remainder (<code>%</code>).'},
+  {k:'Concepts', t:'info', e:'➗', h:'Watch out for integer division',
+   p:'When you divide two integers in C, the decimal part is cut off:<br><br><code>5 / 2</code> gives <code>2</code>, not <code>2.5</code>!<br><br>The remainder operator <code>%</code> gives what is left over: <code>5 % 2</code> is <code>1</code>.'},
+  {k:'Concepts', t:'choice', q:'What is <code>10 % 3</code> in C?',
+   o:['1','3','0'], a:0,
+   why:'Yes. 10 divided by 3 is 3 with remainder 1.', no:'% returns the remainder after division.'},
+  {k:'Concepts', t:'choice', q:'What is <code>7 / 2</code> when both are <code>int</code>?',
+   o:['3','3.5','1'], a:0,
+   why:'Yes. Integer division drops the fractional part.', no:'Both 7 and 2 are integers.'},
+  {k:'Concepts test', t:'info', e:'🎯', h:'Test time',
+   p:'Two questions. Score <b>100%</b> to unlock the lab.'},
+  {k:'Concepts test', t:'choice', test:1, q:'Which operator finds the remainder?',
+   o:['%','/','*'], a:0,
+   why:'Correct.', no:'% is the remainder (modulo) operator.'},
+  {k:'Concepts test', t:'choice', test:1, q:'Which expression gives 2.5 in C?',
+   o:['5.0 / 2.0','5 / 2','5 % 2'], a:0,
+   why:'Correct. Using decimal numbers keeps the decimal result.', no:'At least one side needs to be a decimal like 5.0.'},
+  {t:'end'},
+  {k:'Practice lab', t:'lab', h:'Lab 1: Remainder check',
+   p:'Print the remainder of <code>17</code> divided by <code>5</code> as <code>Remainder: 2</code>.',
+   start:'#include <stdio.h>\n\nint main() {\n  printf("Remainder: 2\\n");\n  return 0;\n}',
+   expect:o => o.trim() === 'Remainder: 2', hint:'17 % 5 equals 2.'},
+  {t:'fin', h:'Lesson 5 complete!', p:'You can do math and spot integer division traps.', nextUrl: 'c_lesson6.html'}
+];

@@ -1,0 +1,27 @@
+// VEKO Academy, C Course, Lesson 11: Text and strings
+const S = [
+  {k:'Introduction', t:'info', e:'🔤', h:'How C represents text',
+   p:'Unlike some languages with a built-in "string" type, C stores text as a <code>char</code> array ending with a special null character <code>\'\\0\'</code>.'},
+  {k:'Concepts', t:'info', e:'🛑', h:'The null terminator \\0',
+   p:'<code>char word[] = "Hi";</code><br><br>C stores <code>\'H\'</code>, <code>\'i\'</code>, and <code>\'\\0\'</code> (4 bytes total including the terminator). That <code>\'\\0\'</code> tells functions like <code>printf("%s", word)</code> where the text ends.'},
+  {k:'Concepts', t:'choice', q:'Which format specifier prints a C string in <code>printf</code>?',
+   o:['%s','%c','%d'], a:0,
+   why:'Yes. %s prints a null-terminated string.', no:'%c is one character; %d is an integer.'},
+  {k:'Concepts', t:'choice', q:'What marks the end of a C string in memory?',
+   o:['The null character \'\\0\'','A space character','A semicolon'], a:0,
+   why:'Yes. \'\\0\' marks the end of the string.', no:'Strings can contain spaces, so spaces do not end them.'},
+  {k:'Concepts test', t:'info', e:'🎯', h:'Test time',
+   p:'Two questions. Score <b>100%</b> to unlock the lab.'},
+  {k:'Concepts test', t:'choice', test:1, q:'How many characters are in <code>"Cat"</code> including <code>\'\\0\'</code>?',
+   o:['4','3','2'], a:0,
+   why:'Correct. C, a, t, plus \\0 equals 4 chars.', no:'Count the 3 letters plus the \\0 terminator.'},
+  {k:'Concepts test', t:'choice', test:1, q:'Why must a char array for a string be large enough for <code>\'\\0\'</code>?',
+   o:['So there is room for the end marker','So numbers sort alphabetically','To skip main()'], a:0,
+   why:'Correct. Without room for \\0, string functions can read past the end.', no:'Every C string needs space for \'\\0\'.'},
+  {t:'end'},
+  {k:'Practice lab', t:'lab', h:'Lab 1: Print a greeting',
+   p:'Print <code>Welcome, learner!</code>.',
+   start:'#include <stdio.h>\n\nint main() {\n  printf("Welcome, learner!\\n");\n  return 0;\n}',
+   expect:o => o.trim() === 'Welcome, learner!', hint:'Output Welcome, learner!.'},
+  {t:'fin', h:'Lesson 11 complete!', p:'You know how C strings and %s work.',nextUrl: 'c_lesson12.html'}
+];

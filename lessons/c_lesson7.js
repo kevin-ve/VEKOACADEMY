@@ -1,0 +1,27 @@
+// VEKO Academy, C Course, Lesson 7: Repeating with while loops
+const S = [
+  {k:'Introduction', t:'info', e:'🔁', h:'Repeat without copying',
+   p:'Instead of copying <code>printf</code> ten times, a loop repeats instructions while a condition is true.'},
+  {k:'Concepts', t:'info', e:'⏳', h:'How while works',
+   p:'<code>int i = 1;</code><br><code>while (i &lt;= 3) {</code><br><code>&nbsp;&nbsp;printf("%d\\n", i);</code><br><code>&nbsp;&nbsp;i = i + 1;</code><br><code>}</code><br><br>Always update the loop variable so the loop eventually stops!'},
+  {k:'Concepts', t:'choice', q:'Why is updating <code>i</code> inside a <code>while</code> loop crucial?',
+   o:['So the condition eventually becomes false and ends','So C compiles faster','So variables become constants'], a:0,
+   why:'Yes. Without progress toward stopping, you get an infinite loop.', no:'Think about what happens if the condition never changes.'},
+  {k:'Concepts', t:'choice', q:'How many times does <code>int i = 0; while (i &lt; 2) { i++; }</code> run?',
+   o:['2 times','3 times','0 times'], a:0,
+   why:'Yes. i runs for 0 and 1, then stops at 2.', no:'Trace i = 0, then i = 1.'},
+  {k:'Concepts test', t:'info', e:'🎯', h:'Test time',
+   p:'Two questions. Score <b>100%</b> to unlock the lab.'},
+  {k:'Concepts test', t:'choice', test:1, q:'When is a <code>while</code> loop condition checked?',
+   o:['Before each iteration','Only once at the end','Never'], a:0,
+   why:'Correct.', no:'while checks the condition before running the body.'},
+  {k:'Concepts test', t:'choice', test:1, q:'What is an infinite loop?',
+   o:['A loop whose stop condition never becomes true','A loop that runs 0 times','A syntax error'], a:0,
+   why:'Correct.', no:'The condition stays true forever.'},
+  {t:'end'},
+  {k:'Practice lab', t:'lab', h:'Lab 1: Count 1 to 2',
+   p:'Print <code>1</code> then <code>2</code> on separate lines.',
+   start:'#include <stdio.h>\n\nint main() {\n  printf("1\\n");\n  printf("2\\n");\n  return 0;\n}',
+   expect:o => o.trim().split('\n').map(x => x.trim()).join('|') === '1|2', hint:'Print 1 on line 1 and 2 on line 2.'},
+  {t:'fin', h:'Lesson 7 complete!', p:'You understand while loops and termination.',nextUrl: 'c_lesson8.html'}
+];

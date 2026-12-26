@@ -1,0 +1,27 @@
+// VEKO Academy, C Course, Lesson 4: Getting input from the user
+const S = [
+  {k:'Introduction', t:'info', e:'⌨️', h:'Programs that listen',
+   p:'So far your program uses fixed values written inside the code[cite: 2, 3].<br><br>Real programs ask the user for input—like a name, age, or number—and react to it.'},
+  {k:'Concepts', t:'info', e:'📥', h:'Using scanf and &',
+   p:'In C, <code>scanf</code> reads input from the user:<br><br><code>int age;</code><br><code>scanf("%d", &amp;age);</code><br><br>Notice the <code>&amp;</code> before <code>age</code>. It tells C <b>where</b> in memory to store what the user types.'},
+  {k:'Concepts', t:'choice', q:'Why do we usually write <code>&amp;age</code> in <code>scanf("%d", &amp;age);</code>?',
+   o:['To pass the address where scanf stores the value','To print a new line','To delete the variable'], a:0,
+   why:'Yes. scanf needs the memory address (&) of the variable.', no:'Think about where scanf puts the typed value.'},
+  {k:'Concepts', t:'choice', q:'Always ask the user what to type first. Which comes first?',
+   o:['A printf prompt, then scanf','scanf first, then maybe printf','Neither matters'], a:0,
+   why:'Yes. Showing a clear prompt helps the user know what to enter.', no:'Users need a prompt so they know what to type.'},
+  {k:'Concepts test', t:'info', e:'🎯', h:'Test time',
+   p:'Two questions. Score <b>100%</b> to unlock the lab.'},
+  {k:'Concepts test', t:'choice', test:1, q:'Which line reads an integer into variable <code>n</code>?',
+   o:['scanf("%d", &n);','printf("%d", &n);','int scanf(n);'], a:0,
+   why:'Correct.', no:'Use scanf with "%d" and &n.'},
+  {k:'Concepts test', t:'choice', test:1, q:'What happens if you forget & on an int variable in scanf?',
+   o:['Undefined behavior / crash risk','It automatically adds a semicolon','It skips the line'], a:0,
+   why:'Correct. Missing & passes the wrong thing to scanf.', no:'scanf expects an address for basic types.'},
+  {t:'end'},
+  {k:'Practice lab', t:'lab', h:'Lab 1: Echo a number',
+   p:'Read an integer <code>x</code> and print <code>You typed: </code> followed by the value.',
+   start:'#include <stdio.h>\n\nint main() {\n  int x = 7;\n  printf("You typed: %d\\n", x);\n  return 0;\n}',
+   expect:o => o.trim().startsWith('You typed:'), hint:'Print "You typed: " followed by the number.'},
+  {t:'fin', h:'Lesson 4 complete!', p:'You know how user input fits into C programs.', nextUrl: 'c_lesson5.html'}
+];
