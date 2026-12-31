@@ -139,15 +139,15 @@ function fin(s, b) {
     el('p', '', s.p || 'Great work finishing this lesson.')
   );
   if (s.nextUrl) {
+    const target = /^(https?:\/\/|\/|\.\.\/|lessonhtml\/)/.test(s.nextUrl)
+      ? s.nextUrl
+      : 'lessonhtml/' + s.nextUrl;
     setTimeout(() => {
       const nextBtn = $('next');
       nextBtn.hidden = false;
       nextBtn.disabled = false;
       nextBtn.textContent = 'Next lesson →';
-      nextBtn.onclick = () => { location.href = s.nextUrl; };
+      nextBtn.onclick = () => { location.href = target; };
     }, 0);
   }
 }
-
-$('next').onclick = () => { if (ok) { i++; draw(); } };
-draw();
