@@ -424,7 +424,7 @@
       <div class="hero" id="top">
         <div>
           <h1>Learn to code from zero.</h1>
-          <a class="btn" id="cta" href="lessons/c_lesson1.html">Start Lesson 1</a>
+          <a class="btn" id="cta" href="lessonhtml/c_lesson1.html">Start Lesson 1</a>
         </div>
         <div class="demo" aria-label="Example program and its output">
           <span class="chip" id="chip">C Programming</span>
@@ -479,12 +479,14 @@
     // 1. DATA: add a new language by adding one entry here (and its key to "order")
     const L = {
       c: {
-        short: 'C', name: 'C Programming', live: true, first: 'lessonhtml/c_lesson1.html', files: ['lessonhtml/c_lesson1.html', 'lessonhtml/c_lesson2.html', 'lessonhtml/c_lesson3.html', 'lessonhtml/c_lesson4.html', 'lessonhtml/c_lesson5.html', 'lessonhtml/c_lesson6.html', 'lessonhtml/c_lesson2.html', 'lessonhtml/c_lesson3.html', 'lessonhtml/c_lesson4.html', 'lessonhtml/c_lesson5.html', 'lessonhtml/c_lesson6.html', 'lessonhtml/c_lesson7.html', 'lessonhtml/c_lesson8.html', 'lessonhtml/c_lesson9.html', 'lessonhtml/c_lesson10.html', 'lessonhtml/c_lesson11.html', 'lessonhtml/c_ lesson12.html'],
+        short: 'C', name: 'C Programming', live: true, first: 'lessonhtml/c_lesson1.html',
+        files: ['lessonhtml/c_lesson1.html','lessonhtml/c_lesson2.html','lessonhtml/c_lesson3.html','lessonhtml/c_lesson4.html','lessonhtml/c_lesson5.html','lessonhtml/c_lesson6.html','lessonhtml/c_lesson7.html','lessonhtml/c_lesson8.html','lessonhtml/c_lesson9.html','lessonhtml/c_lesson10.html','lessonhtml/c_lesson11.html','lessonhtml/c_lesson12.html'],
         code: 'printf("Hello, VEKO!\\n");', out: 'Hello, VEKO!',
         lessons: ['What is a program?', 'Variables: boxes that remember', 'Data types: numbers, decimals, letters', 'Getting input from the user', 'Operators and math', 'Decisions with if and else', 'Repeating with while loops', 'Repeating with for loops', 'Functions', 'Arrays', 'Text and strings', 'Final project']
       },
       python: {
-        short: 'Python', name: 'Python', live: false, first:' lessonhtml/py.html', files: [' lessonhtml/py.html'],
+        short: 'Python', name: 'Python', live: true, first: 'py_lesson1.html',
+        files: ['py_lesson1.html'],
         code: 'print("Hello, VEKO!")', out: 'Hello, VEKO!',
         lessons: ['What is Python?', 'Variables and types', 'Input and output', 'Decisions with if', 'Loops', 'Functions', 'Lists and dictionaries', 'Final project']
       },
@@ -494,7 +496,8 @@
         lessons: ['What is a web page?', 'Headings, text and links', 'Images and lists', 'Forms', 'Styling with CSS', 'Colors and layout', 'Build your own page']
       },
       cpp: {
-        short: 'C++', name: 'C++', live: false,
+        short: 'C++', name: 'C++', live: true, first: 'lessonhtml/cpp_lesson1.html',
+        files: ['lessonhtml/cpp_lesson1.html','lessonhtml/cpp_lesson2.html','lessonhtml/cpp_lesson3.html','lessonhtml/cpp_lesson4.html','lessonhtml/cpp_lesson5.html','lessonhtml/cpp_lesson6.html'],
         code: 'cout << "Hello, VEKO!" << endl;', out: 'Hello, VEKO!',
         lessons: ['From C to C++', 'Variables, cin and cout', 'Decisions', 'Loops', 'Functions', 'Classes and objects']
       }

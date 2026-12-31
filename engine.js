@@ -95,24 +95,33 @@ function end(s, b) {
   b.append(r);
 }
 
-// Mini C runner: understands #include, main and printf only (a simulation, not a real compiler)
-function runC(src) {
-  if (!/#include\s*<stdio\.h>/.test(src)) return {err: 'Add #include <stdio.h> at the top, so C knows printf.'};
+// Language-aware mini runners for practice labs.
+function runPython(src) {
+  const lines = src.split('\n');
+  const out = [];
+  for (let n = 0; n < lines.length; n++) {
+    const t = lines[n].trim();
+    if (!t) continue;
+    const m = t.match(/^print\(\s*(["'])((?:\\.|(?!\1).)*)\1\s*\)\s*$/);
+    if (!m) return {err: 'Line ' + (n + 1) + ': this practice runner understands print("text") only.'};
+    out.push(m[2].replace(/\\n/g, '\n'));
+  }
+  return {out: out.join('\n')};
+}
+
+function runCpp(src) {
+  if (!/#include\s*<iostream>/.test(src)) return {err: 'Add #include <iostream> at the top.'};
   if (!/int\s+main\s*\(\s*\)\s*\{/.test(src) || !/\}\s*$/.test(src.trim())) return {err: 'Your program needs int main() { ... } with a closing }.'};
-  const esc = {n: '\n', t: '\t', '"': '"', '\\': '\\'};
   let out = '';
   const lines = src.split('\n');
   for (let n = 0; n < lines.length; n++) {
     const t = lines[n].trim();
-    if (t.startsWith('printf')) {
-      const m = t.match(/^printf\(\s*"((?:[^"\\]|\\.)*)"\s*\)\s*;$/);
-      if (!m) return {err: 'Line ' + (n + 1) + ': check printf. It needs ("text") and a ; at the end.'};
-      out += m[1].replace(/\\(.)/g, (_, c) => esc[c] || c);
-    } else if (/^\w+\s*\(/.test(t)) {
-      return {err: 'Line ' + (n + 1) + ': I do not know "' + t.split('(')[0] + '". Did you mean printf?'};
-    }
+    if (!t.startsWith('std::cout')) continue;
+    const m = t.match(/^std::cout\s*<<\s*"((?:[^"\\]|\\.)*)"(?:\s*<<\s*std::endl)?\s*;$/);
+    if (!m) return {err: 'Line ' + (n + 1) + ': use std::cout << "text" << std::endl;'};
+    out += m[1].replace(/\\n/g, '\n') + '\n';
   }
-  return {out};
+  return {out: out.trimEnd()};
 }
 
 function lab(s, b) {
@@ -123,7 +132,11 @@ function lab(s, b) {
   const run = el('button', 'btn run', 'Run'), out = el('pre', 'out'), fb = el('div', 'fb');
   out.textContent = 'Your output will appear here.';
   run.onclick = () => {
-    const r = runC(ta.value);
+    const r = s.start.trimStart().startsWith('print(')
+      ? runPython(ta.value)
+      : s.start.includes('#include <iostream>')
+        ? runCpp(ta.value)
+        : runC(ta.value);
     if (r.err) { out.textContent = ''; fb.className = 'fb bad'; fb.textContent = '❌ ' + r.err; return; }
     out.textContent = r.out;
     if (s.expect(r.out)) { fb.className = 'fb good'; fb.textContent = '✅ Correct! Press Next.'; unlock(); }
@@ -141,7 +154,9 @@ function fin(s, b) {
   if (s.nextUrl) {
     const target = /^(https?:\/\/|\/|\.\.\/|lessonhtml\/)/.test(s.nextUrl)
       ? s.nextUrl
-      : 'lessonhtml/' + s.nextUrl;
+      : location.pathname.includes('/lessonhtml/')
+        ? s.nextUrl
+        : 'lessonhtml/' + s.nextUrl;
     setTimeout(() => {
       const nextBtn = $('next');
       nextBtn.hidden = false;
@@ -151,3 +166,13 @@ function fin(s, b) {
     }, 0);
   }
 }
+
+// The footer Next button advances normal slides. Each exercise or test unlocks
+// it by calling unlock(); result screens and final screens replace this handler.
+$('next').onclick = () => {
+  if (!ok || i >= S.length - 1) return;
+  i++;
+  draw();
+};
+
+draw();

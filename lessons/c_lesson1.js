@@ -78,5 +78,5 @@ const S = [
    p:'This program has a mistake and will not run. Find it, fix it, and make it show <b>Fixed it!</b>',
    start:'#include <stdio.h>\n\nint main() {\n  printf("Fixed it!\\n")\n  return 0;\n}',
    expect:o => o.trim() === 'Fixed it!', hint:'Check that the message is exactly: Fixed it!'},
-  {t:'fin', nextUrl: 'lessonhtml/c_lesson2.html'}
+  {t:'fin', nextUrl: 'c_lesson2.html'}
 ];
