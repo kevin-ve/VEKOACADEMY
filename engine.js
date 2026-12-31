@@ -97,14 +97,142 @@ function end(s, b) {
 
 // Language-aware mini runners for practice labs.
 function runPython(src) {
-  const lines = src.split('\n');
   const out = [];
-  for (let n = 0; n < lines.length; n++) {
-    const t = lines[n].trim();
+  const variables = {};
+  const functions = {};
+  const firstPass = src.split('\n');
+
+  const parseValue = text => {
+    text = text.trim();
+    if (/^"(?:[^"\\]|\\.)*"$/.test(text) || /^'(?:[^'\\]|\\.)*'$/.test(text)) {
+      const quote = text[0];
+      return text.slice(1, -1).replace(/\\n/g, '\n');
+    }
+    if (/^-?\d+(\.\d+)?$/.test(text)) return Number(text);
+    if (text === 'True') return true;
+    if (text === 'False') return false;
+    if (Object.prototype.hasOwnProperty.call(variables, text)) return variables[text];
+    const dictMatch = text.match(/^([A-Za-z_]\w*)\[(["'])([^"']+)\2\]$/);
+    if (dictMatch && typeof variables[dictMatch[1]] === 'object') return variables[dictMatch[1]][dictMatch[3]];
+    return undefined;
+  };
+
+  const evaluate = expr => {
+    expr = expr.trim();
+    let concat = expr.split(/\s*\+\s*/).map(parseValue);
+    if (concat.length > 1 && concat.every(v => v !== undefined)) return concat.join('');
+
+    const comp = expr.match(/^([A-Za-z_]\w*)\s*(==|!=|>|<|>=|<=)\s*(-?\d+(?:\.\d+)?)$/);
+    if (comp) {
+      const left = variables[comp[1]];
+      const right = Number(comp[3]);
+      return comp[2] === '>' ? left > right : comp[2] === '<' ? left < right : comp[2] === '>=' ? left >= right : comp[2] === '<=' ? left <= right : comp[2] === '==' ? left === right : left !== right;
+    }
+
+    return parseValue(expr);
+  };
+
+  const printValue = expr => {
+    const parts = expr.split(/\s*,\s*/);
+    if (parts.length > 1) {
+      out.push(parts.map(part => String(evaluate(part) ?? '')).join(' '));
+      return;
+    }
+    out.push(String(evaluate(expr) ?? ''));
+  };
+
+  for (let n = 0; n < firstPass.length; n++) {
+    const raw = firstPass[n];
+    const t = raw.trim();
     if (!t) continue;
-    const m = t.match(/^print\(\s*(["'])((?:\\.|(?!\1).)*)\1\s*\)\s*$/);
-    if (!m) return {err: 'Line ' + (n + 1) + ': this practice runner understands print("text") only.'};
-    out.push(m[2].replace(/\\n/g, '\n'));
+
+    const assignment = t.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/);
+    if (assignment) {
+      const valueText = assignment[2].trim();
+      const dict = valueText.match(/^\{(.+)\}$/);
+      if (dict) {
+        const map = {};
+        dict[1].split(',').forEach(pair => {
+          const m = pair.trim().match(/^(["'])([^"']+)\1\s*:\s*(["'])([^"']+)\3$/);
+          if (m) map[m[2]] = m[4];
+        });
+        variables[assignment[1]] = map;
+      } else if (/^\[/.test(valueText)) {
+        variables[assignment[1]] = valueText.slice(1, -1).split(',').map(x => parseValue(x.trim())).filter(x => x !== undefined);
+      } else {
+        variables[assignment[1]] = evaluate(valueText);
+      }
+      continue;
+    }
+
+    const printMatch = t.match(/^print\((.*)\)$/);
+    if (printMatch) { printValue(printMatch[1]); continue; }
+
+    const forMatch = t.match(/^for\s+([A-Za-z_]\w*)\s+in\s+range\(([^)]+)\):$/);
+    if (forMatch) {
+      const bounds = forMatch[2].split(',').map(x => Number(x.trim()));
+      const start = bounds.length > 1 ? bounds[0] : 0;
+      const end = bounds.length > 1 ? bounds[1] : bounds[0];
+      n++;
+      while (n < firstPass.length && /^\s+/.test(firstPass[n])) {
+        const line = firstPass[n].trim();
+        const loopPrint = line.match(/^print\((.*)\)$/);
+        if (loopPrint) {
+          for (let value = start; value < end; value++) {
+            variables[forMatch[1]] = value;
+            out.push(String(evaluate(loopPrint[1]) ?? ''));
+          }
+        }
+        n++;
+      }
+      n--;
+      continue;
+    }
+
+    const ifMatch = t.match(/^if\s+(.+):$/);
+    if (ifMatch) {
+      const condition = evaluate(ifMatch[1]);
+      n++;
+      const ifLines = [];
+      const elseLines = [];
+      let inElse = false;
+      while (n < firstPass.length && (/^\s+/.test(firstPass[n]) || /^else\s*:$/.test(firstPass[n].trim()))) {
+        const line = firstPass[n].trim();
+        if (line === 'else:') { inElse = true; n++; continue; }
+        if (line) (inElse ? elseLines : ifLines).push(line);
+        n++;
+      }
+      n--;
+      const chosen = condition ? ifLines : elseLines;
+      chosen.forEach(line => {
+        const m = line.match(/^print\((.*)\)$/);
+        if (m) printValue(m[1]);
+      });
+      continue;
+    }
+
+    const defMatch = t.match(/^def\s+([A-Za-z_]\w*)\(([^)]*)\):$/);
+    if (defMatch) {
+      const name = defMatch[1];
+      const params = defMatch[2].split(',').map(x => x.trim()).filter(Boolean);
+      const body = [];
+      n++;
+      while (n < firstPass.length && /^\s+/.test(firstPass[n])) { body.push(firstPass[n].trim()); n++; }
+      n--;
+      functions[name] = {params, body};
+      continue;
+    }
+
+    const callMatch = t.match(/^([A-Za-z_]\w*)\((.*)\)$/);
+    if (callMatch && functions[callMatch[1]]) {
+      const fn = functions[callMatch[1]];
+      const args = callMatch[2].split(',').map(x => parseValue(x.trim()));
+      fn.params.forEach((param, k) => { variables[param] = args[k]; });
+      fn.body.forEach(line => {
+        const m = line.match(/^print\((.*)\)$/);
+        if (m) printValue(m[1]);
+      });
+    }
   }
   return {out: out.join('\n')};
 }
@@ -132,13 +260,15 @@ function lab(s, b) {
   const run = el('button', 'btn run', 'Run'), out = el('pre', 'out'), fb = el('div', 'fb');
   out.textContent = 'Your output will appear here.';
   run.onclick = () => {
-    const r = s.start.trimStart().startsWith('print(')
+    const r = location.pathname.includes('py_lesson')
       ? runPython(ta.value)
-      : s.start.includes('#include <iostream>')
-        ? runCpp(ta.value)
-        : s.start.trimStart().startsWith('<') || s.start.trimStart().startsWith('.') || /^(h1|h2|h3|body|p|\.\w|#\w)/i.test(s.start.trimStart())
-          ? {out: ta.value}
-          : runC(ta.value);
+      : s.start.trimStart().startsWith('print(')
+        ? runPython(ta.value)
+        : s.start.includes('#include <iostream>')
+          ? runCpp(ta.value)
+          : s.start.trimStart().startsWith('<') || s.start.trimStart().startsWith('.') || /^(h1|h2|h3|body|p|\.\w|#\w)/i.test(s.start.trimStart())
+            ? {out: ta.value}
+            : runC(ta.value);
     if (r.err) { out.textContent = ''; fb.className = 'fb bad'; fb.textContent = '❌ ' + r.err; return; }
     out.textContent = r.out;
     if (s.expect(r.out)) { fb.className = 'fb good'; fb.textContent = '✅ Correct! Press Next.'; unlock(); }

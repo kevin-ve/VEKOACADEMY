@@ -20,5 +20,5 @@ const S = [
    p:'Show <code>Hello, VEKO!</code> in the output area.',
    start:'print("Hello, VEKO!")',
    expect:o => o.trim() === 'Hello, VEKO!', hint:'Output Hello, VEKO!.'},
-  {t:'fin', h:'Python Lesson 1 complete!', p:'You wrote your first Python output step.'}
+  {t:'fin', nextUrl:'py_lesson2.html', h:'Python Lesson 1 complete!', p:'You wrote your first Python output step.'}
 ];
