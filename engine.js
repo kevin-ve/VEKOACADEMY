@@ -136,7 +136,9 @@ function lab(s, b) {
       ? runPython(ta.value)
       : s.start.includes('#include <iostream>')
         ? runCpp(ta.value)
-        : runC(ta.value);
+        : s.start.trimStart().startsWith('<') || s.start.trimStart().startsWith('.') || /^(h1|h2|h3|body|p|\.\w|#\w)/i.test(s.start.trimStart())
+          ? {out: ta.value}
+          : runC(ta.value);
     if (r.err) { out.textContent = ''; fb.className = 'fb bad'; fb.textContent = '❌ ' + r.err; return; }
     out.textContent = r.out;
     if (s.expect(r.out)) { fb.className = 'fb good'; fb.textContent = '✅ Correct! Press Next.'; unlock(); }
